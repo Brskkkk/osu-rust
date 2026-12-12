@@ -30,7 +30,7 @@ jobs:
         run: dotnet workload install android
 
       - name: Publish APK
-        run: dotnet publish -c Release osu.Android/osu.Android.csproj -f net10.0-android -r android-arm64 -p:AndroidPackageFormat=apk -o artifacts/android
+        run: dotnet publish -c Release osu.Android/osu.Android.csproj -f net10.0-android -r android-arm64 -p:AndroidPackageFormat=apk -o artifacts/android -m:1
 
       - name: Verify APK output
         shell: pwsh

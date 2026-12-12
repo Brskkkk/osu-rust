@@ -150,7 +150,7 @@ jobs:
         run: dotnet workload install android
 
       - name: Compile
-        run: dotnet build -c Release osu.Android.slnf
+        run: dotnet build -c Release osu.Android.slnf -m:1
 
   build-only-ios:
     name: Build only (iOS)
