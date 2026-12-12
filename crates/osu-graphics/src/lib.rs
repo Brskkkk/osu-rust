@@ -3,7 +3,7 @@ use raw_window_handle::{
     WaylandDisplayHandle, WaylandWindowHandle, Win32WindowHandle, XlibDisplayHandle,
     XlibWindowHandle,
 };
-use std::ffi::c_void;
+use std::ffi::{c_ulong, c_void};
 use std::num::NonZeroIsize;
 use std::ptr;
 use std::ptr::NonNull;
@@ -143,7 +143,9 @@ impl GraphicsEngine {
                     NonNull::new(display)
                 };
                 let display_handle = XlibDisplayHandle::new(display_ptr, 0);
-                let mut window_handle = XlibWindowHandle::new(window as usize as u64);
+                let window_id = c_ulong::try_from(window as usize)
+                    .map_err(|_| "invalid X11 window handle".to_owned())?;
+                let mut window_handle = XlibWindowHandle::new(window_id);
                 window_handle.visual_id = 0;
                 (
                     Some(RawDisplayHandle::Xlib(display_handle)),
