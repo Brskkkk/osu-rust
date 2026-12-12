@@ -60,12 +60,14 @@ namespace osu.Game.Rulesets.Mania.UI
             List<Dimension> receptorGridDimensions = new List<Dimension>();
 
             bool first = true;
+            int laneCount = drawableRuleset.Playfield.TotalColumns;
+            bool four_lane_bar_layout = laneCount == 4;
 
             foreach (var stage in drawableRuleset.Playfield.Stages)
             {
                 foreach (var column in stage.Columns)
                 {
-                    if (!first)
+                    if (!first && !four_lane_bar_layout)
                     {
                         receptorGridContent.Add(new Gutter { Spacing = { BindTarget = Spacing } });
                         receptorGridDimensions.Add(new Dimension(GridSizeMode.AutoSize));
@@ -142,7 +144,7 @@ namespace osu.Game.Rulesets.Mania.UI
                     {
                         RelativeSizeAxes = Axes.Both,
                         Masking = true,
-                        CornerRadius = 10,
+                        CornerRadius = 0,
                         Children = new Drawable[]
                         {
                             new Box
@@ -163,7 +165,7 @@ namespace osu.Game.Rulesets.Mania.UI
 
             public override bool ReceivePositionalInputAt(Vector2 screenSpacePos)
                 // Extend input coverage to the gaps close to this receptor.
-                => DrawRectangle.Inflate(new Vector2(Spacing.Value / 2, 0)).Contains(ToLocalSpace(screenSpacePos));
+                => DrawRectangle.Contains(ToLocalSpace(screenSpacePos));
 
             protected override bool OnTouchDown(TouchDownEvent e)
             {

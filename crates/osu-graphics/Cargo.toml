@@ -1,0 +1,12 @@
+[package]
+name = "osu-graphics"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wgpu = "31.0.1"
+pollster = "0.4"
+raw-window-handle = "0.6"

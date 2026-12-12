@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "crates/osu-beatmap",
+    "crates/osu-graphics",
+    "crates/osu-rust",
+]
+resolver = "2"

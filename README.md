@@ -14,6 +14,40 @@ A free-to-win rhythm game. Rhythm is just a *click* away!
 
 This is the future – and final – iteration of the [osu!](https://osu.ppy.sh) game client which marks the beginning of an open era! Currently known by and released under the release codename "*lazer*". As in sharper than cutting-edge.
 
+## Rust implementation
+
+This repository now includes an incremental Rust rewrite workspace. The original C#
+implementation is preserved on the `original-csharp` branch and in the
+`original-csharp-snapshot` tag.
+
+The first Rust implementation provides legacy `.osu` beatmap parsing and the osu!
+ruleset hit-window formula. Build and test it with:
+
+```shell
+cargo test --workspace
+cargo run -p osu-rust -- path/to/beatmap.osu
+```
+
+Android builds must use the release configuration:
+
+```shell
+./build-android-release.sh
+```
+
+The 4-key osu!mania mobile touch overlay uses four continuous bottom bars.
+
+## Rust graphics core
+
+The Rust graphics core is built with WGPU and exported through a C ABI for the C#
+host:
+
+```shell
+./build-rust-graphics.sh
+```
+
+It supports Vulkan, OpenGL, and OpenGL ES backend selection through
+`osu.Game.Graphics.RustGraphics`. Android builds use `-c Release` by default.
+
 ## Status
 
 This project is under constant development, but we do our best to keep things in a stable state. Players are encouraged to install from a release alongside their stable *osu!* client. This project will continue to evolve until we eventually reach the point where most users prefer it over the previous "osu!stable" release.
